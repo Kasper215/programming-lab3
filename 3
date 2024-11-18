@@ -1,0 +1,39 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] array = { 1, 2, 3, 4, 5, 6, 7 };
+
+        Console.Write("Введите количество позиций для сдвига влево: ");
+        int k = int.Parse(Console.ReadLine());
+
+        LeftRotate(array, k);
+
+        Console.WriteLine("Массив после циклического сдвига влево:");
+        Console.WriteLine(string.Join(", ", array));
+    }
+
+    static void LeftRotate(int[] array, int k)
+    {
+        int n = array.Length;
+        k = k % n; // Учитываем, что k может быть больше длины массива
+
+        Reverse(array, 0, k - 1);     // Разворачиваем первую часть
+        Reverse(array, k, n - 1);    // Разворачиваем вторую часть
+        Reverse(array, 0, n - 1);    // Разворачиваем весь массив
+    }
+
+    static void Reverse(int[] array, int start, int end)
+    {
+        while (start < end)
+        {
+            int temp = array[start];
+            array[start] = array[end];
+            array[end] = temp;
+            start++;
+            end--;
+        }
+    }
+}
