@@ -18,11 +18,11 @@ class Program
     static void LeftRotate(int[] array, int k)
     {
         int n = array.Length;
-        k = k % n; // Учитываем, что k может быть больше длины массива
+        k = k % n;
 
-        Reverse(array, 0, k - 1);     // Разворачиваем первую часть
-        Reverse(array, k, n - 1);    // Разворачиваем вторую часть
-        Reverse(array, 0, n - 1);    // Разворачиваем весь массив
+        Reverse(array, 0, k - 1);    
+        Reverse(array, k, n - 1); 
+        Reverse(array, 0, n - 1);    
     }
 
     static void Reverse(int[] array, int start, int end)
